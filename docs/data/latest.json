@@ -2,7 +2,7 @@
   "status": "error",
   "updatedAt": "2026-11-27T22:36:26.064Z",
   "lastSuccessfulAt": "2026-11-27T22:36:26.064Z",
-  "failedAt": "2026-11-28T21:38:20.864Z",
+  "failedAt": "2026-11-29T06:54:46.914Z",
   "error": {
     "message": "自动采集失败，余额状态未知"
   },
