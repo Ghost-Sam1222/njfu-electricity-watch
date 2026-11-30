@@ -1,7 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { createCasClient, assertCasOk } from './casClient.mjs';
+import { CasError, createCasClient, assertCasOk } from './casClient.mjs';
 import { detectUsageAnomaly, evaluateThreshold, extractMetrics, summarizeMetrics } from './thresholds.mjs';
 import { markNotificationsSent, planNotifications } from './notificationPolicy.mjs';
 import { sendBarkRequest } from './bark.mjs';
@@ -12,13 +12,15 @@ const EXAMPLE_CONFIG = 'config/targets.example.json';
 const LATEST_PATH = 'docs/data/latest.json';
 const HISTORY_PATH = 'docs/data/history.json';
 const NOTIFICATION_STATE_PATH = 'docs/data/notification-state.json';
+const TOKEN_REMINDER_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const config = await loadConfig(args.config || DEFAULT_CONFIG, Boolean(args.discover));
+  const token = args.token || process.env.SYNJONES_AUTH || process.env.CAS_TOKEN;
   const client = createCasClient({
     baseUrl: config.defaults?.baseUrl,
-    token: args.token,
+    token,
     source: config.defaults?.source || 'h5'
   });
 
@@ -31,6 +33,12 @@ async function main() {
   if (!targets.length) throw new Error('No enabled targets in config/targets.json');
 
   const now = new Date().toISOString();
+  const notificationState = await readJson(NOTIFICATION_STATE_PATH, {});
+  const barkConfig = config.defaults?.bark || {};
+  await checkTokenExpiry(token, notificationState, now, barkConfig).catch(error => {
+    console.error(`Bark expiry reminder skipped: ${publicErrorMessage(error)}`);
+  });
+
   const history = await readHistory(HISTORY_PATH);
   const results = [];
   for (const target of targets) {
@@ -52,12 +60,11 @@ async function main() {
   await writeJson(LATEST_PATH, latest);
   await appendHistory(HISTORY_PATH, results, history);
 
-  const notificationState = await readJson(NOTIFICATION_STATE_PATH, {});
   const plan = planNotifications(results, notificationState, now);
-  const sent = plan.results.length > 0
-    ? await notifyBark(plan.results, config.defaults?.bark || {})
-    : false;
-  await writeJson(NOTIFICATION_STATE_PATH, sent ? markNotificationsSent(plan, now) : plan.state);
+  const sent = plan.results.length > 0 ? await notifyBark(plan.results, barkConfig) : false;
+  const state = sent ? markNotificationsSent(plan, now) : plan.state;
+  if (notificationState.tokenExpiryReminderSent) state.tokenExpiryReminderSent = true;
+  await writeJson(NOTIFICATION_STATE_PATH, state);
 
   console.log(JSON.stringify(latest, null, 2));
 }
@@ -251,8 +258,7 @@ function buildNextHint(feeitemid, map, params) {
 }
 
 async function notifyBark(results, barkConfig) {
-  const barkUrl = process.env.BARK_URL;
-  if (!barkUrl) {
+  if (!process.env.BARK_URL) {
     console.log('BARK_URL is not set; skip push notification.');
     return false;
   }
@@ -276,6 +282,13 @@ async function notifyBark(results, barkConfig) {
     if (thresholdAlerts.length) sections.push(thresholdAlerts.map(alert => alert.message).join('\n'));
     return sections.join('\n');
   }).join('\n\n');
+
+  return pushBark(title, body, barkConfig);
+}
+
+async function pushBark(title, body, barkConfig = {}) {
+  const barkUrl = process.env.BARK_URL;
+  if (!barkUrl) return false;
 
   const url = new URL(encodeURIComponent(title) + '/' + encodeURIComponent(body), ensureSlash(barkUrl));
   url.searchParams.set('group', process.env.BARK_GROUP || barkConfig.group || '南林电力守夜');
@@ -373,23 +386,65 @@ main().catch(async error => {
   process.exitCode = 1;
 });
 
-async function notifyFailureBark(error) {
-  const barkUrl = process.env.BARK_URL;
-  if (!barkUrl) return;
+async function checkTokenExpiry(token, state, now, barkConfig) {
+  const expiresAt = tokenExpiry(token);
+  if (expiresAt === null) return;
 
-  const title = '南林电力守夜查询失败';
+  const remaining = expiresAt - Date.parse(now);
+  if (remaining > TOKEN_REMINDER_WINDOW_MS) {
+    if (state.tokenExpiryReminderSent) {
+      delete state.tokenExpiryReminderSent;
+      await writeJson(NOTIFICATION_STATE_PATH, state);
+    }
+    return;
+  }
+  if (remaining <= 0 || state.tokenExpiryReminderSent) return;
+
+  const expiry = new Intl.DateTimeFormat('zh-CN', {
+    timeZone: 'Asia/Shanghai',
+    dateStyle: 'medium',
+    timeStyle: 'short'
+  }).format(expiresAt);
+  const sent = await pushBark('南林电力守夜 · 令牌即将到期',
+    `到期时间：${expiry}（北京时间）\n请重新登录一卡通并更新 GitHub Actions 的 SYNJONES_AUTH。`, barkConfig);
+  if (sent) {
+    state.tokenExpiryReminderSent = true;
+    await writeJson(NOTIFICATION_STATE_PATH, state);
+  }
+}
+
+function tokenExpiry(token) {
+  const parts = token?.trim().replace(/^bearer\s+/i, '').split('.');
+  if (parts?.length !== 3) return null;
+
+  try {
+    const { exp } = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'));
+    const expiresAt = new Date(typeof exp === 'number' ? exp * 1000 : NaN).getTime();
+    return Number.isFinite(expiresAt) ? expiresAt : null;
+  } catch {
+    return null;
+  }
+}
+
+async function notifyFailureBark(error) {
+  if (!process.env.BARK_URL) return;
+
+  const unauthorized = error instanceof CasError
+    && (error.status === 401 || (error.status === undefined && Number(error.response?.code) === 401));
+  if (unauthorized) {
+    const state = await readJson(NOTIFICATION_STATE_PATH, {});
+    if (state.tokenUnauthorizedReminderSent) return;
+
+    const sent = await pushBark('南林电力守夜 · 请更新令牌',
+      '自动查询没有成功（401）。\n请重新登录一卡通并更新 GitHub Actions 的 SYNJONES_AUTH。');
+    if (sent) await writeJson(NOTIFICATION_STATE_PATH, { ...state, tokenUnauthorizedReminderSent: true });
+    return;
+  }
+
   const body = [
     '自动查询没有成功，本次电量状态未知。',
     `原因：${publicErrorMessage(error)}`,
     '如果连续出现，请检查一卡通登录状态或 GitHub Actions 访问学校系统的网络路径。'
   ].join('\n');
-  const url = new URL(encodeURIComponent(title) + '/' + encodeURIComponent(body), ensureSlash(barkUrl));
-  url.searchParams.set('group', process.env.BARK_GROUP || '南林电力守夜');
-  url.searchParams.set('sound', process.env.BARK_SOUND || 'alarm');
-  url.searchParams.set('level', 'timeSensitive');
-
-  const icon = process.env.BARK_ICON_URL || iconFromPagesBase();
-  if (icon) url.searchParams.set('icon', icon);
-
-  return sendBarkRequest(url);
+  return pushBark('南林电力守夜查询失败', body);
 }
