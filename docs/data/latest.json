@@ -1,22 +1,20 @@
 {
-  "status": "error",
-  "updatedAt": "2026-11-27T22:36:26.064Z",
-  "lastSuccessfulAt": "2026-11-27T22:36:26.064Z",
-  "failedAt": "2026-11-29T21:38:25.412Z",
-  "error": {
-    "message": "自动采集失败，余额状态未知"
-  },
+  "status": "ok",
+  "updatedAt": "2026-11-30T00:33:24.777Z",
+  "lastSuccessfulAt": "2026-11-30T00:33:24.777Z",
+  "failedAt": null,
+  "error": null,
   "targets": [
     {
-      "checkedAt": "2026-11-27T22:36:26.064Z",
+      "checkedAt": "2026-11-30T00:33:24.777Z",
       "id": "lighting",
       "name": "本部研楼及9-13栋照明/插座",
       "feeitemid": 489,
       "metrics": {
-        "kwh": 59.27,
+        "kwh": 48.34,
         "kwhSource": "信息"
       },
-      "summary": "59.27 度",
+      "summary": "48.34 度",
       "alerts": [
         {
           "id": "balance-early",
@@ -24,7 +22,7 @@
           "metric": "kwh",
           "band": "early",
           "repeatHours": 72,
-          "message": "剩余电量 59.27 度，已到达提前提醒线 70 度"
+          "message": "剩余电量 48.34 度，已到达提前提醒线 70 度"
         }
       ],
       "queryParams": {
@@ -37,14 +35,14 @@
       },
       "usageInterval": {
         "kind": "usage",
-        "hours": 14.72,
-        "usageKwh": 3.73,
-        "projectedDailyKwh": 6.08,
+        "hours": 49.95,
+        "usageKwh": 10.93,
+        "projectedDailyKwh": 5.25,
         "isProjection": true
       }
     },
     {
-      "checkedAt": "2026-11-27T22:36:26.064Z",
+      "checkedAt": "2026-11-30T00:33:24.777Z",
       "id": "ac",
       "name": "本部其他公寓空调",
       "feeitemid": 528,
@@ -73,7 +71,7 @@
       "metric": "kwh",
       "band": "early",
       "repeatHours": 72,
-      "message": "剩余电量 59.27 度，已到达提前提醒线 70 度"
+      "message": "剩余电量 48.34 度，已到达提前提醒线 70 度"
     }
   ]
 }
