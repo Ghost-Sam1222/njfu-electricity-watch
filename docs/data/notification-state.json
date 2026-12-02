@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-01T04:35:08.656Z",
+  "updatedAt": "2026-12-02T12:21:42.173Z",
   "active": {
     "lighting:balance": {
-      "level": "notice",
-      "band": "early",
-      "lastSeenAt": "2026-12-01T04:35:08.656Z",
-      "lastNotifiedAt": "2026-11-30T00:33:24.777Z"
+      "level": "warning",
+      "band": "strong",
+      "lastSeenAt": "2026-12-02T12:21:42.173Z",
+      "lastNotifiedAt": "2026-12-02T12:21:42.173Z"
     }
   }
 }
