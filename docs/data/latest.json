@@ -1,28 +1,28 @@
 {
   "status": "ok",
-  "updatedAt": "2026-12-05T07:12:02.431Z",
-  "lastSuccessfulAt": "2026-12-05T07:12:02.431Z",
+  "updatedAt": "2026-12-05T21:49:41.457Z",
+  "lastSuccessfulAt": "2026-12-05T21:49:41.457Z",
   "failedAt": null,
   "error": null,
   "targets": [
     {
-      "checkedAt": "2026-12-05T07:12:02.431Z",
+      "checkedAt": "2026-12-05T21:49:41.457Z",
       "id": "lighting",
       "name": "本部研楼及9-13栋照明/插座",
       "feeitemid": 489,
       "metrics": {
-        "kwh": 22.57,
+        "kwh": 19.9,
         "kwhSource": "信息"
       },
-      "summary": "22.57 度",
+      "summary": "19.9 度",
       "alerts": [
         {
-          "id": "balance-strong",
-          "level": "warning",
+          "id": "balance-urgent",
+          "level": "critical",
           "metric": "kwh",
-          "band": "strong",
-          "repeatHours": 24,
-          "message": "剩余电量 22.57 度，已到达加强提醒线 40 度"
+          "band": "urgent",
+          "repeatHours": 12,
+          "message": "剩余电量 19.9 度，已到达紧急线 20 度"
         }
       ],
       "queryParams": {
@@ -35,14 +35,14 @@
       },
       "usageInterval": {
         "kind": "usage",
-        "hours": 9.29,
-        "usageKwh": 0.61,
-        "projectedDailyKwh": 1.58,
+        "hours": 14.63,
+        "usageKwh": 2.67,
+        "projectedDailyKwh": 4.38,
         "isProjection": true
       }
     },
     {
-      "checkedAt": "2026-12-05T07:12:02.431Z",
+      "checkedAt": "2026-12-05T21:49:41.457Z",
       "id": "ac",
       "name": "本部其他公寓空调",
       "feeitemid": 528,
@@ -66,12 +66,12 @@
     {
       "targetId": "lighting",
       "targetName": "本部研楼及9-13栋照明/插座",
-      "id": "balance-strong",
-      "level": "warning",
+      "id": "balance-urgent",
+      "level": "critical",
       "metric": "kwh",
-      "band": "strong",
-      "repeatHours": 24,
-      "message": "剩余电量 22.57 度，已到达加强提醒线 40 度"
+      "band": "urgent",
+      "repeatHours": 12,
+      "message": "剩余电量 19.9 度，已到达紧急线 20 度"
     }
   ]
 }
