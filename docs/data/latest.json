@@ -1,21 +1,29 @@
 {
   "status": "ok",
-  "updatedAt": "2026-12-19T04:46:17.587Z",
-  "lastSuccessfulAt": "2026-12-19T04:46:17.587Z",
+  "updatedAt": "2026-12-19T18:11:37.100Z",
+  "lastSuccessfulAt": "2026-12-19T18:11:37.100Z",
   "failedAt": null,
   "error": null,
   "targets": [
     {
-      "checkedAt": "2026-12-19T04:46:17.587Z",
+      "checkedAt": "2026-12-19T18:11:37.100Z",
       "id": "lighting",
       "name": "本部研楼及9-13栋照明/插座",
       "feeitemid": 489,
       "metrics": {
-        "kwh": 146.47,
+        "kwh": 141.27,
         "kwhSource": "信息"
       },
-      "summary": "146.47 度",
-      "alerts": [],
+      "summary": "141.27 度",
+      "alerts": [
+        {
+          "id": "usage-hard-limit",
+          "level": "warning",
+          "metric": "usage",
+          "repeatHours": 24,
+          "message": "按 24 小时折算：9.30 度（非完整一天实耗），超过保守上限 9.0 度"
+        }
+      ],
       "queryParams": {
         "type": "IEC",
         "campus": "主校区&主校区",
@@ -25,15 +33,21 @@
         "feeitemid": 489
       },
       "usageInterval": {
-        "kind": "usage",
-        "hours": 10.04,
-        "usageKwh": 0.19,
-        "projectedDailyKwh": 0.45,
-        "isProjection": true
+        "kind": "hard-limit",
+        "hours": 13.42,
+        "usageKwh": 5.2,
+        "projectedDailyKwh": 9.3,
+        "alert": {
+          "id": "usage-hard-limit",
+          "level": "warning",
+          "metric": "usage",
+          "repeatHours": 24,
+          "message": "按 24 小时折算：9.30 度（非完整一天实耗），超过保守上限 9.0 度"
+        }
       }
     },
     {
-      "checkedAt": "2026-12-19T04:46:17.587Z",
+      "checkedAt": "2026-12-19T18:11:37.100Z",
       "id": "ac",
       "name": "本部其他公寓空调",
       "feeitemid": 528,
@@ -53,5 +67,15 @@
       }
     }
   ],
-  "alerts": []
+  "alerts": [
+    {
+      "targetId": "lighting",
+      "targetName": "本部研楼及9-13栋照明/插座",
+      "id": "usage-hard-limit",
+      "level": "warning",
+      "metric": "usage",
+      "repeatHours": 24,
+      "message": "按 24 小时折算：9.30 度（非完整一天实耗），超过保守上限 9.0 度"
+    }
+  ]
 }
