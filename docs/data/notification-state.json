@@ -1,11 +1,4 @@
 {
-  "updatedAt": "2026-12-19T18:11:37.100Z",
-  "active": {
-    "lighting:usage-hard-limit": {
-      "level": "warning",
-      "band": null,
-      "lastSeenAt": "2026-12-19T18:11:37.100Z",
-      "lastNotifiedAt": "2026-12-19T18:11:37.100Z"
-    }
-  }
+  "updatedAt": "2026-12-20T04:36:00.748Z",
+  "active": {}
 }
