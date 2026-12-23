@@ -5538,5 +5538,35 @@
     "summary": "192.3 度",
     "alerts": [],
     "usageInterval": null
+  },
+  {
+    "checkedAt": "2026-12-23T19:52:04.801Z",
+    "id": "lighting",
+    "name": "本部研楼及9-13栋照明/插座",
+    "feeitemid": 489,
+    "kwh": 121.55,
+    "estimatedKwh": null,
+    "amount": null,
+    "summary": "121.55 度",
+    "alerts": [],
+    "usageInterval": {
+      "kind": "usage",
+      "hours": 14.2,
+      "usageKwh": 4.44,
+      "projectedDailyKwh": 7.51,
+      "isProjection": true
+    }
+  },
+  {
+    "checkedAt": "2026-12-23T19:52:04.801Z",
+    "id": "ac",
+    "name": "本部其他公寓空调",
+    "feeitemid": 528,
+    "kwh": 192.3,
+    "estimatedKwh": null,
+    "amount": null,
+    "summary": "192.3 度",
+    "alerts": [],
+    "usageInterval": null
   }
 ]
