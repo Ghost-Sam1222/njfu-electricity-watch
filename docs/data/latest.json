@@ -1,20 +1,20 @@
 {
   "status": "ok",
-  "updatedAt": "2026-12-24T05:43:16.145Z",
-  "lastSuccessfulAt": "2026-12-24T05:43:16.145Z",
+  "updatedAt": "2026-12-24T19:52:42.464Z",
+  "lastSuccessfulAt": "2026-12-24T19:52:42.464Z",
   "failedAt": null,
   "error": null,
   "targets": [
     {
-      "checkedAt": "2026-12-24T05:43:16.145Z",
+      "checkedAt": "2026-12-24T19:52:42.464Z",
       "id": "lighting",
       "name": "本部研楼及9-13栋照明/插座",
       "feeitemid": 489,
       "metrics": {
-        "kwh": 120.45,
+        "kwh": 115.65,
         "kwhSource": "信息"
       },
-      "summary": "120.45 度",
+      "summary": "115.65 度",
       "alerts": [],
       "queryParams": {
         "type": "IEC",
@@ -26,14 +26,14 @@
       },
       "usageInterval": {
         "kind": "usage",
-        "hours": 9.85,
-        "usageKwh": 1.1,
-        "projectedDailyKwh": 2.68,
+        "hours": 14.16,
+        "usageKwh": 4.8,
+        "projectedDailyKwh": 8.14,
         "isProjection": true
       }
     },
     {
-      "checkedAt": "2026-12-24T05:43:16.145Z",
+      "checkedAt": "2026-12-24T19:52:42.464Z",
       "id": "ac",
       "name": "本部其他公寓空调",
       "feeitemid": 528,
