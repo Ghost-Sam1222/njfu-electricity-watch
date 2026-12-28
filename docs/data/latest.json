@@ -1,29 +1,21 @@
 {
   "status": "ok",
-  "updatedAt": "2026-12-27T18:46:11.653Z",
-  "lastSuccessfulAt": "2026-12-27T18:46:11.653Z",
+  "updatedAt": "2026-12-28T05:48:07.158Z",
+  "lastSuccessfulAt": "2026-12-28T05:48:07.158Z",
   "failedAt": null,
   "error": null,
   "targets": [
     {
-      "checkedAt": "2026-12-27T18:46:11.653Z",
+      "checkedAt": "2026-12-28T05:48:07.158Z",
       "id": "lighting",
       "name": "本部研楼及9-13栋照明/插座",
       "feeitemid": 489,
       "metrics": {
-        "kwh": 97.74,
+        "kwh": 97.36,
         "kwhSource": "信息"
       },
-      "summary": "97.74 度",
-      "alerts": [
-        {
-          "id": "usage-hard-limit",
-          "level": "warning",
-          "metric": "usage",
-          "repeatHours": 24,
-          "message": "按 24 小时折算：9.33 度（非完整一天实耗），超过保守上限 9.0 度"
-        }
-      ],
+      "summary": "97.36 度",
+      "alerts": [],
       "queryParams": {
         "type": "IEC",
         "campus": "主校区&主校区",
@@ -33,21 +25,15 @@
         "feeitemid": 489
       },
       "usageInterval": {
-        "kind": "hard-limit",
-        "hours": 13.48,
-        "usageKwh": 5.24,
-        "projectedDailyKwh": 9.33,
-        "alert": {
-          "id": "usage-hard-limit",
-          "level": "warning",
-          "metric": "usage",
-          "repeatHours": 24,
-          "message": "按 24 小时折算：9.33 度（非完整一天实耗），超过保守上限 9.0 度"
-        }
+        "kind": "usage",
+        "hours": 11.03,
+        "usageKwh": 0.38,
+        "projectedDailyKwh": 0.83,
+        "isProjection": true
       }
     },
     {
-      "checkedAt": "2026-12-27T18:46:11.653Z",
+      "checkedAt": "2026-12-28T05:48:07.158Z",
       "id": "ac",
       "name": "本部其他公寓空调",
       "feeitemid": 528,
@@ -67,15 +53,5 @@
       }
     }
   ],
-  "alerts": [
-    {
-      "targetId": "lighting",
-      "targetName": "本部研楼及9-13栋照明/插座",
-      "id": "usage-hard-limit",
-      "level": "warning",
-      "metric": "usage",
-      "repeatHours": 24,
-      "message": "按 24 小时折算：9.33 度（非完整一天实耗），超过保守上限 9.0 度"
-    }
-  ]
+  "alerts": []
 }
