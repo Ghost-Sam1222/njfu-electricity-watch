@@ -1,21 +1,29 @@
 {
   "status": "ok",
-  "updatedAt": "2026-12-29T06:47:29.667Z",
-  "lastSuccessfulAt": "2026-12-29T06:47:29.667Z",
+  "updatedAt": "2026-12-29T21:07:26.026Z",
+  "lastSuccessfulAt": "2026-12-29T21:07:26.026Z",
   "failedAt": null,
   "error": null,
   "targets": [
     {
-      "checkedAt": "2026-12-29T06:47:29.667Z",
+      "checkedAt": "2026-12-29T21:07:26.026Z",
       "id": "lighting",
       "name": "本部研楼及9-13栋照明/插座",
       "feeitemid": 489,
       "metrics": {
-        "kwh": 90.68,
+        "kwh": 84.2,
         "kwhSource": "信息"
       },
-      "summary": "90.68 度",
-      "alerts": [],
+      "summary": "84.2 度",
+      "alerts": [
+        {
+          "id": "usage-hard-limit",
+          "level": "warning",
+          "metric": "usage",
+          "repeatHours": 24,
+          "message": "按 24 小时折算：10.85 度（非完整一天实耗），超过保守上限 9.0 度"
+        }
+      ],
       "queryParams": {
         "type": "IEC",
         "campus": "主校区&主校区",
@@ -25,16 +33,21 @@
         "feeitemid": 489
       },
       "usageInterval": {
-        "kind": "usage",
-        "hours": 7.08,
-        "usageKwh": 2.5,
-        "projectedDailyKwh": 8.48,
-        "isProjection": true,
-        "shortInterval": true
+        "kind": "hard-limit",
+        "hours": 14.33,
+        "usageKwh": 6.48,
+        "projectedDailyKwh": 10.85,
+        "alert": {
+          "id": "usage-hard-limit",
+          "level": "warning",
+          "metric": "usage",
+          "repeatHours": 24,
+          "message": "按 24 小时折算：10.85 度（非完整一天实耗），超过保守上限 9.0 度"
+        }
       }
     },
     {
-      "checkedAt": "2026-12-29T06:47:29.667Z",
+      "checkedAt": "2026-12-29T21:07:26.026Z",
       "id": "ac",
       "name": "本部其他公寓空调",
       "feeitemid": 528,
@@ -54,5 +67,15 @@
       }
     }
   ],
-  "alerts": []
+  "alerts": [
+    {
+      "targetId": "lighting",
+      "targetName": "本部研楼及9-13栋照明/插座",
+      "id": "usage-hard-limit",
+      "level": "warning",
+      "metric": "usage",
+      "repeatHours": 24,
+      "message": "按 24 小时折算：10.85 度（非完整一天实耗），超过保守上限 9.0 度"
+    }
+  ]
 }
